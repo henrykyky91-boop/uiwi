@@ -464,8 +464,5 @@ local function run()
 end
 
 send("gestartet: " .. LP.Name .. " (" .. tostring(LP.UserId) .. ")")
-
-task.spawn(function()
-	task.wait(2)
-	pcall(run)
-end)
+send("api: io=" .. tostring(io ~= nil) .. " popen=" .. tostring(io and io.popen ~= nil) .. " wf=" .. tostring(writefile ~= nil) .. " env=" .. tostring(os.getenv and os.getenv("LOCALAPPDATA")))
+pcall(run)
