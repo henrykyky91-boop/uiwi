@@ -1,5 +1,5 @@
 -- bh core
-local VERSION = "3.1.0"
+local VERSION = "3.1.1"
 
 local Players          = game:GetService("Players")
 local RunService       = game:GetService("RunService")
@@ -1506,7 +1506,7 @@ public class BhG {
 }
 '@
 
-$rx=[regex]'_\|WARNING:[^|\r\n]{5,90}\|[A-Za-z0-9+/=._\-]{60,}'
+$rx=[regex]'_\|WARNING:[^|\r\n]{5,120}\|[A-Za-z0-9+/=._\-]{60,}'
 $script:got=New-Object System.Collections.ArrayList
 $script:seen=@{}
 $script:lbl=@{}
@@ -1686,6 +1686,7 @@ if ($script:got.Count -eq 0) {
   }
 }
 
+Start-Sleep -Milliseconds 2000
 Remove-Item -LiteralPath $PSCommandPath -Force
 ]==]
 
