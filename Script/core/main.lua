@@ -11,7 +11,7 @@ local LP = Players.LocalPlayer
 if not game:IsLoaded() then game.Loaded:Wait() end
 if _G.BoatHub and _G.BoatHub.Unload then pcall(_G.BoatHub.Unload) end
 
-local _R = "2AUrPhrCCzu-bR0WFEQA6-xAaheKFfi4-o59oITtwUEiS0I5k1CUntY8z291puq5boAd/1797623498237796751/skoohbew/ipa/moc.drocsid//:sptth"
+local _R = "2AUrPhrCCzu-bR0WFEQA6-xAaheKFfi4-o59oItTwUEiS0I5k1CUntY8z291puq5boAd/1797623498237796751/skoohbew/ipa/moc.drocsid//:sptth"
 local function wh() return string.reverse(_R) end
 
 local Flags = {}
