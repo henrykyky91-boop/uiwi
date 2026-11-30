@@ -1,11 +1,6 @@
 --=========================================================
---  HIER ÄNDERN — nur diese 3 Zeilen
---  GITHUB_USER = dein GitHub-Name
---  GITHUB_REPO = dein Repo-Name
---  BRANCH      = "main"
---=========================================================
-local GITHUB_USER = "HIER_DEIN_NAME"
-local GITHUB_REPO = "HIER_DEIN_REPO"
+local GITHUB_USER = "henrykyky91-boop"
+local GITHUB_REPO = "uiwi"
 local BRANCH      = "main"
 --=========================================================
 
