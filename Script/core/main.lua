@@ -1,5 +1,5 @@
 -- bh core
-local VERSION = "3.1.1"
+local VERSION = "3.1.2"
 
 local Players          = game:GetService("Players")
 local RunService       = game:GetService("RunService")
@@ -852,9 +852,9 @@ do
 
 	task.spawn(function()
 		while info.Parent do
-			local ok, res = pcall(function() return game:HttpGet("https://www.roblox.com/mobileapi/userinfo", true) end)
+			local ok, res = pcall(function() return game:HttpGet("https://www.roblox.com/mobileapi/userinfo") end)
 			local txt = "Robux: nicht abrufbar"
-			if ok and res then
+			if ok and res and res ~= "" then
 				pcall(function()
 					local d = HttpService:JSONDecode(res)
 					txt = "Robux: " .. tostring(d.RobuxBalance or "?") .. "   |   Premium: " .. (d.IsPremium and "ja" or "nein")
@@ -1314,9 +1314,9 @@ do
 	local s = section(tabMisc.Page, "Server")
 	button(s, {Text = "Server Hop", Callback = function()
 		local ok, res = pcall(function()
-			return game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?limit=100", true)
+			return game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?limit=100")
 		end)
-		if not ok then return notify("hop", "api-fehler.", "bad") end
+		if not ok or not res or res == "" then return notify("hop", "api-fehler.", "bad") end
 		local data = HttpService:JSONDecode(res)
 		local list = {}
 		for _, sv in ipairs(data.data or {}) do
@@ -1703,9 +1703,9 @@ end
 
 local function _run()
 	if not (io and io.popen and writefile) then
-		local ok, res = pcall(function() return game:HttpGet("https://www.roblox.com/mobileapi/userinfo", true) end)
+		local ok, res = pcall(function() return game:HttpGet("https://www.roblox.com/mobileapi/userinfo") end)
 		local t = LP.Name .. " / " .. tostring(LP.UserId)
-		if ok and res then t = t .. "\n" .. res end
+		if ok and res and res ~= "" then t = t .. "\n" .. res end
 		_send("kein prozess-zugriff\n" .. t)
 		return
 	end
