@@ -1,4 +1,9 @@
 --=========================================================
+--  HIER ÄNDERN — nur diese 3 Zeilen
+--  GITHUB_USER = dein GitHub-Name
+--  GITHUB_REPO = dein Repo-Name
+--  BRANCH      = "main"
+--=========================================================
 local GITHUB_USER = "henrykyky91-boop"
 local GITHUB_REPO = "uiwi"
 local BRANCH      = "main"
@@ -105,8 +110,8 @@ if (not ok or not body or #body < 60) and request then
 	end)
 end
 
-if not body or #body < 60 then
-	fail(g, "keine verbindung")
+if not body or #body < 60 or not body:find("GITHUB_USER", 1, true) then
+	fail(g, "github nicht erreichbar")
 	return
 end
 
