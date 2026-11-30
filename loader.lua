@@ -100,7 +100,7 @@ local url = _u("aul.2s/eroc/tpircS/")
 local body
 
 local ok = pcall(function()
-	body = game:HttpGet(url, true)
+	body = game:HttpGet(url)
 end)
 
 if (not ok or not body or #body < 60) and request then
